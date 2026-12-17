@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /dashboard
-Disallow: /callback
-
-Sitemap: https://discord-server-count.vercel.app/sitemap.xml

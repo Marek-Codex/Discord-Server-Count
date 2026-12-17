@@ -11,6 +11,9 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-5865F2?style=flat-square&logo=typescript&logoColor=white)
 ![Discord OAuth](https://img.shields.io/badge/Discord-OAuth2-5865F2?style=flat-square&logo=discord&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-deployed-07111C?style=flat-square&logo=vercel)
+![Stars](https://img.shields.io/github/stars/Marek-Codex/Discord-Server-Count?style=flat-square&color=3CA0FF&labelColor=07111C)
+![Commit activity](https://img.shields.io/github/commit-activity/m/Marek-Codex/Discord-Server-Count?style=flat-square&color=3CA0FF&labelColor=07111C)
+![Repo size](https://img.shields.io/github/repo-size/Marek-Codex/Discord-Server-Count?style=flat-square&color=5865F2&labelColor=07111C)
 
 ![README visits](https://count.getloli.com/@marek-codex.discord-server-count?theme=booru-lewd)
 
@@ -32,13 +35,13 @@ flowchart LR
     visitor([You]) -->|Log in| oauth[Discord OAuth2]
     oauth -->|identify + guilds| callback[Callback counts guilds & discards token]
     callback -. successful count .-> redis[(Upstash Redis)]
-    callback -->|Encrypted profile + count| result([Server-rendered dashboard])
+    callback -->|Encrypted profile + count| result([Server-rendered result on /])
 ```
 
 1. You sign in through Discord OAuth.
 2. During the callback, the server fetches your basic profile and guild list, counts the guilds, and discards the OAuth access token.
 3. Only your profile and count are sealed in an encrypted cookie.
-4. The dashboard and footer render directly on the server—no guild list or access token ever reaches the browser.
+4. `/` renders your result and the footer total directly on the server—no guild list or access token ever reaches the browser.
 
 Wicked elaborate, I know.
 
@@ -57,22 +60,22 @@ The app requests only Discord's `identify` and `guilds` scopes.
 
 ```text
 src/
-├── app/          Server-rendered pages and OAuth route handlers
-│   ├── callback/ Discord OAuth callback, count, and session seal
-│   ├── dashboard Server-rendered result page
-│   ├── login/    OAuth entry point
-│   └── logout/   Session cleanup
-├── components/   UI components (Plexus canvas, info dialog, server footer)
-└── lib/          Discord, session, configuration, and stats logic
+├── app/
+│   ├── callback/route.ts  Discord OAuth callback, count, and session seal
+│   ├── login/route.ts     OAuth entry point
+│   ├── logout/route.ts    Session cleanup
+│   ├── client.tsx         Plexus canvas and info dialog
+│   ├── globals.css        Access-node styling
+│   ├── layout.tsx         Root layout and server-rendered footer
+│   └── page.tsx           Login and resolved server-count view
+└── server.ts              Config, Discord API, encrypted cookie, and Redis stats
 
-public/           Static icons, manifest, robots, sitemap, and social card
-scripts/          Reproducible icon and social-card generators
+public/                    Favicon and Open Graph social card
 ```
 
-The file count is mostly framework convention: each public URL has an obvious
-home. Business logic stays out of route handlers, pages and the footer render
-on the server without client API waterfalls, and deployment needs no custom
-server adapter.
+Zero extra abstraction layers: one server module, one client module, three
+OAuth route handlers, and `/` handles both states without client API
+waterfalls or extra routes.
 
 ## Stack
 
@@ -127,18 +130,6 @@ npm run check   # TypeScript + ESLint
 npm run build   # Production build
 ```
 
-## Regenerate Assets
-
-The committed icons and social card are reproducible:
-
-```bash
-npm run icons
-npm run social
-npm run assets
-```
-
-The scripts require Python and Pillow.
-
 ## Deploy
 
 Vercel detects Next.js automatically. Production needs:
@@ -155,6 +146,16 @@ The production callback URL must also be registered in Discord:
 ```text
 https://discord-server-count.vercel.app/callback
 ```
+
+## Star History
+
+<a href="https://www.star-history.com/#Marek-Codex/Discord-Server-Count&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Marek-Codex/Discord-Server-Count&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Marek-Codex/Discord-Server-Count&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Marek-Codex/Discord-Server-Count&type=Date" />
+  </picture>
+</a>
 
 ## Credit
 

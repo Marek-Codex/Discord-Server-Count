@@ -1,8 +1,10 @@
 import crypto from 'node:crypto'
 import { NextResponse } from 'next/server'
-import { getDiscordConfig } from '@/lib/config'
-import { createDiscordLoginUrl } from '@/lib/discord'
-import { sessionCookie } from '@/lib/session'
+import {
+  createDiscordLoginUrl,
+  getDiscordConfig,
+  sessionCookie,
+} from '@/server'
 
 export function GET(request: Request) {
   const config = getDiscordConfig()

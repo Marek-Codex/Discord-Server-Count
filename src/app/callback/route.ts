@@ -1,14 +1,15 @@
 import crypto from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
-import { getDiscordConfig } from '@/lib/config'
-import { exchangeDiscordCode, getDiscordAccount } from '@/lib/discord'
 import {
+  exchangeDiscordCode,
   expiredSessionCookie,
+  getDiscordAccount,
+  getDiscordConfig,
+  incrementCount,
   SESSION_COOKIE,
   sessionCookie,
   unsealSession,
-} from '@/lib/session'
-import { incrementCount } from '@/lib/stats'
+} from '@/server'
 
 function safeEqual(a: string, b: string) {
   const bufA = Buffer.from(a, 'utf8')
@@ -42,7 +43,7 @@ export async function GET(request: NextRequest) {
     const token = await exchangeDiscordCode(config, code)
     const result = await getDiscordAccount(token.access_token)
     await incrementCount()
-    const response = NextResponse.redirect(new URL('/dashboard', request.url))
+    const response = NextResponse.redirect(new URL('/', request.url))
     response.cookies.set(sessionCookie({ result }))
     return response
   } catch (error) {
