@@ -10,6 +10,6 @@ export function GET(request: Request) {
 
   const state = crypto.randomBytes(32).toString('hex')
   const response = NextResponse.redirect(createDiscordLoginUrl(config, state))
-  response.cookies.set(sessionCookie({ oauthState: state }))
+  response.cookies.set(sessionCookie({ oauthState: state }, 60 * 10))
   return response
 }

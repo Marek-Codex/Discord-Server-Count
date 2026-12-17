@@ -1,21 +1,33 @@
 import crypto from 'node:crypto'
-import type { ResponseCookie } from 'next/dist/compiled/@edge-runtime/cookies'
 import { getSessionSecret } from '@/lib/config'
+import type { DiscordUser } from '@/lib/discord'
 
 export const SESSION_COOKIE = 'dsc_session'
 
-export type AppSession = {
-  accessToken?: string
-  countedUsage?: boolean
-  oauthState?: string
-  tokenExpiry?: number
+export type SessionResult = {
+  guildCount: number
+  user: DiscordUser
 }
 
-const cookieOptions: Partial<ResponseCookie> = {
+export type AppSession = {
+  oauthState?: string
+  result?: SessionResult
+}
+
+type CookiePayload = {
+  httpOnly: boolean
+  maxAge: number
+  name: string
+  path: string
+  sameSite: 'lax'
+  secure: boolean
+  value: string
+}
+
+const baseCookieOptions = {
   httpOnly: true,
-  maxAge: 60 * 60 * 24 * 7,
   path: '/',
-  sameSite: 'lax',
+  sameSite: 'lax' as const,
   secure: process.env.NODE_ENV === 'production',
 }
 
@@ -58,17 +70,21 @@ export function unsealSession(value?: string): AppSession {
   }
 }
 
-export function sessionCookie(session: AppSession): ResponseCookie {
+export function sessionCookie(
+  session: AppSession,
+  maxAge = 60 * 60 * 24,
+): CookiePayload {
   return {
-    ...cookieOptions,
+    ...baseCookieOptions,
+    maxAge,
     name: SESSION_COOKIE,
     value: sealSession(session),
   }
 }
 
-export function expiredSessionCookie(): ResponseCookie {
+export function expiredSessionCookie(): CookiePayload {
   return {
-    ...cookieOptions,
+    ...baseCookieOptions,
     maxAge: 0,
     name: SESSION_COOKIE,
     value: '',

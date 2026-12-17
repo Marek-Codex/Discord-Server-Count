@@ -30,16 +30,15 @@ app counts it, and you get the number.
 ```mermaid
 flowchart LR
     visitor([You]) -->|Log in| oauth[Discord OAuth2]
-    oauth -->|identify + guilds| callback[Encrypted session]
-    callback --> count[Count guilds]
-    count --> result([Show the number])
-    result -. successful count .-> redis[(Upstash Redis)]
+    oauth -->|identify + guilds| callback[Callback counts guilds & discards token]
+    callback -. successful count .-> redis[(Upstash Redis)]
+    callback -->|Encrypted profile + count| result([Server-rendered dashboard])
 ```
 
 1. You sign in through Discord OAuth.
-2. Discord returns your basic profile and guild list.
-3. The server counts the guilds.
-4. The browser receives your profile and the count—not the guild list.
+2. During the callback, the server fetches your basic profile and guild list, counts the guilds, and discards the OAuth access token.
+3. Only your profile and count are sealed in an encrypted cookie.
+4. The dashboard and footer render directly on the server—no guild list or access token ever reaches the browser.
 
 Wicked elaborate, I know.
 
@@ -48,8 +47,9 @@ Wicked elaborate, I know.
 The app requests only Discord's `identify` and `guilds` scopes.
 
 - Your password, messages, and billing information are never requested.
-- OAuth data lives in an encrypted, HTTP-only session cookie.
-- The guild list is counted on the server and is not sent to the browser.
+- Your Discord OAuth access token is used once during the callback and immediately discarded.
+- Only your basic profile and server count live in an encrypted, HTTP-only session cookie.
+- The guild list is counted on the server and is never sent to the browser.
 - Redis stores one aggregate statistic: the number of counts generated.
 - There is no user-account database.
 
@@ -57,13 +57,12 @@ The app requests only Discord's `identify` and `guilds` scopes.
 
 ```text
 src/
-├── app/          Pages and HTTP route handlers
-│   ├── api/      User and aggregate-stat APIs
-│   ├── callback/ Discord OAuth callback
-│   ├── dashboard Result page
+├── app/          Server-rendered pages and OAuth route handlers
+│   ├── callback/ Discord OAuth callback, count, and session seal
+│   ├── dashboard Server-rendered result page
 │   ├── login/    OAuth entry point
 │   └── logout/   Session cleanup
-├── components/   Small interactive React components
+├── components/   UI components (Plexus canvas, info dialog, server footer)
 └── lib/          Discord, session, configuration, and stats logic
 
 public/           Static icons, manifest, robots, sitemap, and social card
@@ -71,8 +70,9 @@ scripts/          Reproducible icon and social-card generators
 ```
 
 The file count is mostly framework convention: each public URL has an obvious
-home. Business logic stays out of route handlers, interactive behavior stays
-out of server components, and deployment needs no custom server adapter.
+home. Business logic stays out of route handlers, pages and the footer render
+on the server without client API waterfalls, and deployment needs no custom
+server adapter.
 
 ## Stack
 

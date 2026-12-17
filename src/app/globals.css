@@ -200,12 +200,7 @@ h1 { margin: 0; font-size: clamp(2.2rem, 9vw, 3.3rem); line-height: .92; font-we
 .label { margin-bottom: .2rem !important; color: var(--muted); font: .8rem var(--font-mono); text-transform: uppercase; }
 .user-id { margin-top: .2rem !important; color: rgba(174,194,216,.82); font: .75rem var(--font-mono); overflow-wrap: anywhere; }
 .user-id code { color: var(--text); font: inherit; }
-.skeleton {
-  background: linear-gradient(90deg, rgba(255,255,255,.04), rgba(255,255,255,.1), rgba(255,255,255,.04));
-  background-size: 200% 100%;
-  animation: shimmer 1.3s ease-in-out infinite;
-}
-.inline-error, .result-error {
+.inline-error {
   width: 100%;
   margin: 0 0 1rem;
   padding: .75rem;
@@ -215,8 +210,6 @@ h1 { margin: 0; font-size: clamp(2.2rem, 9vw, 3.3rem); line-height: .92; font-we
   color: #ffd7dc;
   line-height: 1.4;
 }
-.result-error { display: grid; gap: .25rem; text-align: left; }
-@keyframes shimmer { to { background-position: -200% 0; } }
 
 @media (max-width: 420px) {
   .container { padding: 1.45rem; }
@@ -229,5 +222,4 @@ h1 { margin: 0; font-size: clamp(2.2rem, 9vw, 3.3rem); line-height: .92; font-we
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
   .btn:hover { transform: none; }
-  .skeleton { animation: none; }
 }

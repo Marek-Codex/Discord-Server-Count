@@ -17,7 +17,7 @@ export default async function Home({
 }) {
   const cookieStore = await cookies()
   const session = unsealSession(cookieStore.get(SESSION_COOKIE)?.value)
-  if (session.accessToken) redirect('/dashboard')
+  if (session.result) redirect('/dashboard')
   const { error } = await searchParams
 
   return (

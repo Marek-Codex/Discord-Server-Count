@@ -15,13 +15,18 @@ function getRedis() {
   return redis
 }
 
-export async function readStats(): Promise<Stats> {
+export async function readStats(): Promise<Stats | null> {
   const client = getRedis()
   if (client) {
-    const count = Number(await client.get(statsKey))
-    return {
-      countsGenerated: Number.isFinite(count) ? count : 0,
-      durable: true,
+    try {
+      const count = Number(await client.get(statsKey))
+      return {
+        countsGenerated: Number.isFinite(count) ? count : 0,
+        durable: true,
+      }
+    } catch (error) {
+      console.warn('Unable to read Redis stats:', error)
+      return null
     }
   }
   try {
@@ -39,12 +44,17 @@ export async function readStats(): Promise<Stats> {
   }
 }
 
-export async function incrementCount() {
+export async function incrementCount(): Promise<Stats | null> {
   const client = getRedis()
   if (client) {
-    return { countsGenerated: await client.incr(statsKey), durable: true }
+    try {
+      return { countsGenerated: await client.incr(statsKey), durable: true }
+    } catch (error) {
+      console.warn('Unable to increment Redis stats:', error)
+      return null
+    }
   }
-  const stats = await readStats()
+  const stats = (await readStats()) ?? { countsGenerated: 0, durable: false }
   stats.countsGenerated += 1
   try {
     await fs.mkdir(path.dirname(statsPath), { recursive: true })

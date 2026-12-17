@@ -12,6 +12,7 @@ async function discordFetch<T>(path: string, token: string): Promise<T> {
   const response = await fetch(`${API}${path}`, {
     headers: { Authorization: `Bearer ${token}` },
     cache: 'no-store',
+    signal: AbortSignal.timeout(10_000),
   })
   if (!response.ok) {
     throw new Error(`Discord API request failed with ${response.status}`)
@@ -46,6 +47,7 @@ export async function exchangeDiscordCode(
       redirect_uri: config.redirectUri,
     }),
     cache: 'no-store',
+    signal: AbortSignal.timeout(10_000),
   })
   if (!response.ok) {
     throw new Error(`Discord token exchange failed with ${response.status}`)
@@ -59,7 +61,7 @@ export async function exchangeDiscordCode(
 export async function getDiscordAccount(token: string) {
   const [user, guilds] = await Promise.all([
     discordFetch<DiscordUser>('/users/@me', token),
-    discordFetch<unknown[]>('/users/@me/guilds', token),
+    discordFetch<unknown[]>('/users/@me/guilds?limit=200', token),
   ])
   return { user, guildCount: guilds.length }
 }

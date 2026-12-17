@@ -27,6 +27,8 @@ export function PlexusCanvas() {
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
     if (!canvas || !context) return
+    const el: HTMLCanvasElement = canvas
+    const ctx: CanvasRenderingContext2D = context
 
     const reducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
@@ -64,11 +66,11 @@ export function PlexusCanvas() {
       height = window.innerHeight
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
 
-      canvas!.width = Math.floor(width * dpr)
-      canvas!.height = Math.floor(height * dpr)
-      canvas!.style.width = `${width}px`
-      canvas!.style.height = `${height}px`
-      context!.setTransform(dpr, 0, 0, dpr, 0, 0)
+      el.width = Math.floor(width * dpr)
+      el.height = Math.floor(height * dpr)
+      el.style.width = `${width}px`
+      el.style.height = `${height}px`
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
 
       const count = Math.min(
         140,
@@ -78,7 +80,7 @@ export function PlexusCanvas() {
     }
 
     function drawBackground() {
-      const glow = context!.createRadialGradient(
+      const glow = ctx.createRadialGradient(
         width * 0.5,
         height * 0.48,
         0,
@@ -89,8 +91,8 @@ export function PlexusCanvas() {
       glow.addColorStop(0, 'rgba(60, 160, 255, 0.2)')
       glow.addColorStop(0.45, 'rgba(160, 60, 255, 0.055)')
       glow.addColorStop(1, 'rgba(7, 17, 28, 0)')
-      context!.fillStyle = glow
-      context!.fillRect(0, 0, width, height)
+      ctx.fillStyle = glow
+      ctx.fillRect(0, 0, width, height)
     }
 
     function moveParticle(particle: Particle, frameScale: number) {
@@ -184,7 +186,7 @@ export function PlexusCanvas() {
             const shimmer =
               0.7 + Math.sin((particle.phase + q.phase + r.phase) / 3) * 0.3
             const alpha = Math.max(0.025, closeness * 0.14 * shimmer)
-            const gradient = context!.createLinearGradient(
+            const gradient = ctx.createLinearGradient(
               particle.drawX,
               particle.drawY,
               r.drawX,
@@ -196,13 +198,13 @@ export function PlexusCanvas() {
               1,
               `rgba(160, 60, 255, ${alpha * 0.45})`,
             )
-            context!.fillStyle = gradient
-            context!.beginPath()
-            context!.moveTo(particle.drawX, particle.drawY)
-            context!.lineTo(q.drawX, q.drawY)
-            context!.lineTo(r.drawX, r.drawY)
-            context!.closePath()
-            context!.fill()
+            ctx.fillStyle = gradient
+            ctx.beginPath()
+            ctx.moveTo(particle.drawX, particle.drawY)
+            ctx.lineTo(q.drawX, q.drawY)
+            ctx.lineTo(r.drawX, r.drawY)
+            ctx.closePath()
+            ctx.fill()
             filled += 1
           }
         }
@@ -223,7 +225,7 @@ export function PlexusCanvas() {
           if (distance >= maxDistance) continue
 
           const alpha = (1 - distance / maxDistance) * 0.46
-          const gradient = context!.createLinearGradient(
+          const gradient = ctx.createLinearGradient(
             particle.drawX,
             particle.drawY,
             next.drawX,
@@ -235,19 +237,19 @@ export function PlexusCanvas() {
             `rgba(160, 60, 255, ${alpha * 0.42})`,
           )
 
-          context!.strokeStyle = gradient
-          context!.lineWidth = 0.7 * Math.min(particle.depth, next.depth)
-          context!.beginPath()
-          context!.moveTo(particle.drawX, particle.drawY)
-          context!.lineTo(next.drawX, next.drawY)
-          context!.stroke()
+          ctx.strokeStyle = gradient
+          ctx.lineWidth = 0.7 * Math.min(particle.depth, next.depth)
+          ctx.beginPath()
+          ctx.moveTo(particle.drawX, particle.drawY)
+          ctx.lineTo(next.drawX, next.drawY)
+          ctx.stroke()
         }
       }
     }
 
     function drawParticle(particle: Particle) {
       const shimmer = 0.65 + Math.sin(particle.phase) * 0.35
-      const halo = context!.createRadialGradient(
+      const halo = ctx.createRadialGradient(
         particle.drawX,
         particle.drawY,
         0,
@@ -259,27 +261,27 @@ export function PlexusCanvas() {
       halo.addColorStop(0.28, `rgba(60, 160, 255, ${0.2 * shimmer})`)
       halo.addColorStop(1, 'rgba(60, 160, 255, 0)')
 
-      context!.fillStyle = halo
-      context!.beginPath()
-      context!.arc(
+      ctx.fillStyle = halo
+      ctx.beginPath()
+      ctx.arc(
         particle.drawX,
         particle.drawY,
         particle.radius * 8,
         0,
         Math.PI * 2,
       )
-      context!.fill()
+      ctx.fill()
 
-      context!.fillStyle = `rgba(247, 248, 255, ${0.82 * shimmer})`
-      context!.beginPath()
-      context!.arc(
+      ctx.fillStyle = `rgba(247, 248, 255, ${0.82 * shimmer})`
+      ctx.beginPath()
+      ctx.arc(
         particle.drawX,
         particle.drawY,
         particle.radius,
         0,
         Math.PI * 2,
       )
-      context!.fill()
+      ctx.fill()
     }
 
     function animate() {
@@ -288,7 +290,7 @@ export function PlexusCanvas() {
       const frameScale = Math.min(2.4, (now - lastFrame) / 16.67)
       lastFrame = now
 
-      context!.clearRect(0, 0, width, height)
+      ctx.clearRect(0, 0, width, height)
       drawBackground()
       particles.forEach((particle) => moveParticle(particle, frameScale))
       drawFacets()

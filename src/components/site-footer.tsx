@@ -1,23 +1,7 @@
-'use client'
+import { readStats } from '@/lib/stats'
 
-import { useEffect, useState } from 'react'
-
-type Stats = { countsGenerated: number; durable: boolean }
-
-export function SiteFooter() {
-  const [stats, setStats] = useState<Stats | null>(null)
-
-  useEffect(() => {
-    const controller = new AbortController()
-    fetch('/api/stats', { signal: controller.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error('Stats unavailable')
-        return response.json() as Promise<Stats>
-      })
-      .then(setStats)
-      .catch(() => {})
-    return () => controller.abort()
-  }, [])
+export async function SiteFooter() {
+  const stats = await readStats()
 
   return (
     <footer className="site-footer">
