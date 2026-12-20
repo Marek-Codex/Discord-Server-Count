@@ -11,9 +11,9 @@
 ![TypeScript](https://img.shields.io/badge/TypeScript-6-5865F2?style=flat-square&logo=typescript&logoColor=white)
 ![Discord OAuth](https://img.shields.io/badge/Discord-OAuth2-5865F2?style=flat-square&logo=discord&logoColor=white)
 ![Vercel](https://img.shields.io/badge/Vercel-deployed-07111C?style=flat-square&logo=vercel)
-![Stars](https://img.shields.io/github/stars/Marek-Codex/Discord-Server-Count?style=flat-square&color=3CA0FF&labelColor=07111C)
-![Commit activity](https://img.shields.io/github/commit-activity/m/Marek-Codex/Discord-Server-Count?style=flat-square&color=3CA0FF&labelColor=07111C)
-![Repo size](https://img.shields.io/github/repo-size/Marek-Codex/Discord-Server-Count?style=flat-square&color=5865F2&labelColor=07111C)
+![Stars](https://img.shields.io/github/stars/Marek-Codex/Discord-Server-Count?style=flat-square&color=F0B35A&label=Stars)
+[![Twitch](https://img.shields.io/badge/Twitch-marekcodex-A03CFF?style=flat-square&logo=twitch&logoColor=white)](https://twitch.tv/marekcodex)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20Plexus%20Forge-3CA0FF?style=flat-square&logo=kofi&logoColor=white)](https://ko-fi.com/marekcodex)
 
 ![README visits](https://count.getloli.com/@marek-codex.discord-server-count?theme=booru-lewd)
 
@@ -147,18 +147,36 @@ The production callback URL must also be registered in Discord:
 https://discord-server-count.vercel.app/callback
 ```
 
-## Star History
+## Stats & Star History
+
+<div align="center">
 
 <a href="https://www.star-history.com/#Marek-Codex/Discord-Server-Count&Date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Marek-Codex/Discord-Server-Count&type=Date&theme=dark" />
     <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Marek-Codex/Discord-Server-Count&type=Date" />
-    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=Marek-Codex/Discord-Server-Count&type=Date" />
+    <img alt="Discord Server Count Star History Chart" src="https://api.star-history.com/svg?repos=Marek-Codex/Discord-Server-Count&type=Date" width="600" />
   </picture>
 </a>
+
+![Last Commit](https://img.shields.io/github/last-commit/Marek-Codex/Discord-Server-Count?style=flat-square&color=3CA0FF&label=Last%20Commit)
+![Repo Size](https://img.shields.io/github/repo-size/Marek-Codex/Discord-Server-Count?style=flat-square&color=A03CFF&label=Repo%20Size)
+![Commit Activity](https://img.shields.io/github/commit-activity/m/Marek-Codex/Discord-Server-Count?style=flat-square&color=4ED6A7&label=Commits%2Fmo)
+
+</div>
+
+> The README badges and anime counter are external images served by Shields.io and Moe Counter; the counter tracks image loads, not unique visitors or installs.
 
 ## Credit
 
 Inspired by
 [NobreHD/Discord-Server-Count](https://github.com/NobreHD/Discord-Server-Count),
 with a different stack and a mildly suspicious access-node coat of paint.
+
+## Community & Support
+
+Built by **MarekCodex** under **Plexus Forge** for the **Codex Plexus** community (*Guardians of Codex*).
+
+- **Twitch:** [twitch.tv/marekcodex](https://twitch.tv/marekcodex)
+- **Hub:** [marekcodex.tv](https://marekcodex.tv)
+- **Ko-fi:** [ko-fi.com/marekcodex](https://ko-fi.com/marekcodex)
